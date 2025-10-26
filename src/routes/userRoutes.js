@@ -1,0 +1,11 @@
+import express from 'express';
+import { verifyToken } from '../middleware/auth.js';
+import upload from '../middleware/upload.js';
+import { getUsers, getMe, updateMe, deleteMe, uploadAvatar } from '../controllers/userController.js';
+const router = express.Router();
+router.get('/', verifyToken, getUsers);
+router.get('/me', verifyToken, getMe);
+router.put('/me', verifyToken, updateMe);
+router.delete('/me', verifyToken, deleteMe);
+router.post('/avatar', verifyToken, upload.single('file'), uploadAvatar);
+export default router;
